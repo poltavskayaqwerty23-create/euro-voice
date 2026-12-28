@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euro Voice 27 — Frozen Symphony | Офіційний сайт</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            arctic: {
+              950: '#040914',
+              900: '#071124',
+              800: '#0b192c',
+              700: '#132a4a',
+            },
+            ice: '#38bdf8',
+            aurora: '#2dd4bf',
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #040914 0%, #071124 45%, #0b192c 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Aurora ambient glow */
+    .aurora-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Frosted Glass Card */
+    .glass-card {
+      background: rgba(11, 25, 44, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      box-shadow: 0 8px 32px rgba(2, 6, 23, 0.45);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 12px 40px rgba(56, 189, 248, 0.12);
+    }
+
+    /* Subtle gradient text */
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #7dd3fc 48%, #2dd4bf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #132a4a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-ice/30 selection:text-white">
+
+  <!-- Background Aurora Glows -->
+  <div class="aurora-blob w-[420px] h-[420px] bg-ice top-[-100px] left-[-100px] animate-pulse-slow"></div>
+  <div class="aurora-blob w-[380px] h-[380px] bg-aurora top-[25%] right-[-120px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+  <div class="aurora-blob w-[450px] h-[450px] bg-blue-600 bottom-[10%] left-[20%] animate-pulse-slow" style="animation-delay: 4s;"></div>
+
+  <!-- Subtle Animated Snowfall Canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Sticky Header / Navbar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-arctic-950/75 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ice to-aurora p-[1.5px] shadow-lg shadow-ice/20">
+            <div class="w-full h-full rounded-[10px] bg-arctic-950 flex items-center justify-center">
+              <span class="text-lg" aria-hidden="true">❄️</span>
+            </div>
+          </div>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold tracking-tight text-white text-sm sm:text-base group-hover:text-ice transition-colors">
+              EURO VOICE <span class="text-ice">27</span>
+            </div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-slate-400">
+              Frozen Symphony
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+          <a href="#about" class="hover:text-ice transition-colors">Про конкурс</a>
+          <a href="#timeline" class="hover:text-ice transition-colors">Етапи 27</a>
+          <a href="#winner" class="hover:text-ice transition-colors">Переможець 26</a>
+          <a href="#news" class="hover:text-ice transition-colors">Новини</a>
+          <a href="#scandals" class="hover:text-rose-300 transition-colors">Інсайди</a>
+          <a href="#simulator" class="hover:text-ice transition-colors">Симулятор</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            onclick="openRulesModal()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 border border-white/15 hover:border-ice/50 hover:bg-ice/10 transition-all"
+          >
+            📜 Регламент
+          </button>
+          <a
+            href="https://t.me/eurovoice_song_contest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-arctic-950 bg-gradient-to-r from-ice to-aurora hover:opacity-95 shadow-lg shadow-ice/25 transition-all active:scale-95"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            Telegram
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="top" class="relative pt-14 pb-16 sm:pt-24 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto text-center">
+        <!-- Status Pill -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-medium text-sky-200 mb-6 sm:mb-8">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-aurora opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-aurora"></span>
+          </span>
+          <span>🇫🇮 Фінляндія • <strong>43 пісні опубліковано</strong> | Сезон 27</span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] mb-5">
+          <span class="block text-white">Euro Voice 27</span>
+          <span class="block text-gradient mt-1">Frozen Symphony</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-8 sm:mb-10">
+          Офіційний онлайн-симулятор пісенного конкурсу у форматі Євробачення. Цього сезону крижана естетика Півночі та магія живої музики об’єднують світ у Фінляндії!
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12">
+          <a
+            href="https://t.me/eurovoice_song_contest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-arctic-950 bg-gradient-to-r from-ice via-sky-300 to-aurora shadow-xl shadow-ice/25 hover:scale-[1.02] transition-all"
+          >
+            Перейти в канал конкурсу
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a
+            href="https://t.me/VOLIFo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl font-semibold text-sm sm:text-base text-white glass-card hover:bg-white/10 transition-all"
+          >
+            📩 Написати організатору @VOLIFo
+          </a>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-ice">46</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Зареєстрованих країн</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-aurora">43</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Офіційні пісні</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">🇫🇮</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Країна-господар</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-sky-300">27</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Поточний сезон</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & PARTNERS SECTION -->
+    <section id="about" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <!-- About Card -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ice mb-3">
+                <span>✦</span> Про проєкт
+              </div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-4">
+                Що таке Euro Voice Song Contest?
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                <strong class="text-white">Euro Voice Song Contest</strong> — це масштабний українськомовний онлайн-симулятор пісенного конкурсу у форматі Євробачення. Учасники обирають країни, виступають у ролі національних мовників та делегацій, презентують пісні, проводять пре-паті, півфінали та видовищний Гранд-фінал.
+              </p>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Організатором та контактною особою конкурсу виступає <a href="https://t.me/VOLIFo" target="_blank" rel="noopener noreferrer" class="text-ice font-semibold hover:underline">@VOLIFo</a>. Усі офіційні оголошення, голосування та трансляції проходять у головному Telegram-каналі.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-slate-400">
+                Слоган 27-го сезону: <span class="text-white font-semibold">«Frozen Symphony»</span>
+              </div>
+              <button
+                onclick="openRulesModal()"
+                class="text-xs sm:text-sm font-semibold text-aurora hover:text-white transition-colors inline-flex items-center gap-1"
+              >
+                Відкрити регламент і подачу заявок →
+              </button>
+            </div>
+          </div>
+
+          <!-- Official Partners Card -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-aurora mb-3">
+                <span>🤝</span> Офіційні партнери сезону
+              </div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-5">
+                Партнери Euro Voice 27
+              </h3>
+              <div class="space-y-4">
+                <!-- Partner 1: Finlandia Vodka -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-arctic-950/60 border border-white/10 hover:border-ice/40 transition-colors">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-400/20 to-blue-600/20 border border-sky-400/30 flex items-center justify-center shrink-0 text-xl">
+                    🧊
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-white text-base sm:text-lg tracking-wide">
+                      Finlandia Vodka
+                    </div>
+                    <div class="text-xs text-slate-400">
+                      Офіційний партнер 27-го сезону • Фінляндія
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Partner 2: NOKIA -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-arctic-950/60 border border-white/10 hover:border-aurora/40 transition-colors">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400/20 to-cyan-600/20 border border-teal-400/30 flex items-center justify-center shrink-0 text-xl">
+                    📡
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-white text-base sm:text-lg tracking-[0.12em]">
+                      NOKIA
+                    </div>
+                    <div class="text-xs text-slate-400">
+                      Офіційний технологічний партнер сезону
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-5">
+              * Згадки брендів використовуються виключно в рамках ігрової легенди та творчого всесвіту симулятора Euro Voice.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEASON 27 HUB (LIVE STATUS & TIMELINE) -->
+    <section id="timeline" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ice mb-2">
+            <span>⏱</span> Дорожня карта
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            Сезон 27: Статус та етапи
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Слідкуйте за актуальним прогресом проведення фінського сезону «Frozen Symphony».
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Step 1 -->
+          <div class="glass-card rounded-3xl p-6 relative overflow-hidden border-emerald-400/30">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                ✓ Завершено
+              </span>
+              <span class="font-display font-black text-2xl text-white/15">01</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">
+              Реєстрація країн
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Перший етап реєстрації успішно завершено. Загалом <strong class="text-white">46 країн</strong> подали заявки на участь у Euro Voice 27.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="glass-card rounded-3xl p-6 relative overflow-hidden border-emerald-400/30">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                ✓ Завершено
+              </span>
+              <span class="font-display font-black text-2xl text-white/15">02</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">
+              Прийом пісень
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Дедлайн подачі — <strong class="text-white">22.12.2026 о 22:00</strong>. Усі <strong class="text-aurora">43 офіційні композиції</strong> опубліковано в каналі.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="glass-card rounded-3xl p-6 relative overflow-hidden border-ice/50 shadow-lg shadow-ice/10">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-ice/20 text-ice border border-ice/40">
+                ✓ Проведено
+              </span>
+              <span class="font-display font-black text-2xl text-ice/30">03</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">
+              Паті 1-го півфіналу
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Офіційне прослуховування повних версій пісень першого півфіналу успішно відбулося о 21:00.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="glass-card rounded-3xl p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                ⏳ Незабаром
+              </span>
+              <span class="font-display font-black text-2xl text-white/15">04</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">
+              Півфінали та Гранд-фінал
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Оголошення фіналістів, вирішальні голосування та коронація нового переможця 27-го сезону у Фінляндії!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HALL OF FAME / LATEST WINNER SPOTLIGHT -->
+    <section id="winner" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="glass-card rounded-[2rem] p-6 sm:p-10 relative overflow-hidden border border-sky-400/30">
+          <!-- Decorative Trophy Glow -->
+          <div class="absolute -top-24 -right-24 w-72 h-72 bg-ice/20 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 grid md:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <!-- Trophy Badge Column -->
+            <div class="md:col-span-4 flex flex-col items-center justify-center text-center p-6 rounded-3xl bg-arctic-950/70 border border-white/10">
+              <div class="w-24 h-24 rounded-full bg-gradient-to-br from-amber-300/20 via-ice/20 to-aurora/20 border border-amber-300/40 flex items-center justify-center text-5xl shadow-xl shadow-ice/10 animate-float mb-4">
+                🏆
+              </div>
+              <div class="text-xs font-bold uppercase tracking-widest text-amber-300 mb-1">
+                Зала Слави
+              </div>
+              <div class="font-display font-extrabold text-lg text-white">
+                Переможець EV26
+              </div>
+            </div>
+
+            <!-- Details Column -->
+            <div class="md:col-span-8 text-center md:text-left">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-bold mb-4">
+                <span>🇫🇮</span> Фінляндія — тріумфатор 26-го сезону
+              </div>
+              <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white mb-2">
+                KIKI
+              </h2>
+              <div class="text-lg sm:text-xl font-medium text-sky-200 mb-5">
+                «Kuolemantanssi»
+              </div>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                Саме блискуча перемога Фінляндії у Гранд-фіналі Euro Voice 26 привезла 27-й сезон «Frozen Symphony» на батьківщину Північного сяйва.
+              </p>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-200">
+                  <span class="text-slate-400">Куратор:</span>
+                  <strong class="text-aurora">@nazar_tabaka</strong>
+                </div>
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-200">
+                  <span class="text-slate-400">Статус:</span>
+                  <strong class="text-white">Країна-господар EV27</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OFFICIAL NEWS & DELEGATION STATEMENTS -->
+    <section id="news" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-aurora mb-2">
+              <span>📰</span> Прес-центр
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+              Офіційні новини та заяви делегацій
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2" id="newsFilters">
+            <button data-filter="all" class="news-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ice text-arctic-950 transition-all">
+              Усі новини
+            </button>
+            <button data-filter="changes" class="news-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
+              Зміни та тизери
+            </button>
+            <button data-filter="stable" class="news-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
+              Стабільність
+            </button>
+            <button data-filter="rumors" class="news-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
+              Повернення
+            </button>
+          </div>
+        </div>
+
+        <!-- News Cards Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="newsGrid">
+          <!-- Card 1: UK -->
+          <article class="news-card glass-card rounded-3xl p-6 flex flex-col justify-between transition-all" data-category="changes">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-2xl" aria-hidden="true">🇬🇧</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                  Реорганізація Big 5
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2.5">
+                Велика Британія змінює формат та голову делегації
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Британський мовник незадоволений підсумковим <strong>24-м місцем</strong> на Euro Voice 26. Відбувається реорганізація мовника та призначення нового голови делегації. Головний акцент — на <strong>досвідчених артистах</strong>, щоб відповідати найвищим стандартам Big 5.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-400">
+              Офіційна заява британського мовника
+            </div>
+          </article>
+
+          <!-- Card 2: South Korea -->
+          <article class="news-card glass-card rounded-3xl p-6 flex flex-col justify-between transition-all" data-category="changes">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-2xl" aria-hidden="true">🇰🇷</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-ice/20 text-ice border border-ice/30">
+                  Інтрига сезону
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2.5">
+                Республіка Корея готує масштабне оновлення
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Національний мовник опублікував загадковий тизер до Euro Voice 27. Делегація інтригує глядачів: на сцені конкурсу чекає гучне та тріумфальне <strong>повернення</strong> чи яскравий <strong>дебют</strong>?
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-400">
+              Прес-служба делегації Кореї
+            </div>
+          </article>
+
+          <!-- Card 3: Serbia, France, Ukraine -->
+          <article class="news-card glass-card rounded-3xl p-6 flex flex-col justify-between transition-all" data-category="stable">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-2xl tracking-wider" aria-hidden="true">🇷🇸 🇫🇷 🇺🇦</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  Без змін
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2.5">
+                Сербія, Франція та Україна зберігають курс
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Делегації <strong>Сербії, Франції та України</strong> продовжують роботу в незмінному складі. У мовниках змін не передбачено — підготовка до нового сезону «Frozen Symphony» триває у штатному режимі.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-400">
+              Стабільність команд EV27
+            </div>
+          </article>
+
+          <!-- Card 4: Brunei -->
+          <article class="news-card glass-card rounded-3xl p-6 flex flex-col justify-between transition-all" data-category="stable">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-2xl" aria-hidden="true">🇧🇳</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  Логістика
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2.5">
+                Бруней утримується від коментарів щодо участі
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Мовник Брунею не коментує подальшу участь через значні фінансові труднощі, пов’язані з <strong>дорогою та забезпеченням делегації безпосередньо у Фінляндії</strong>. Водночас країна пишається гідним виступом на 26-му сезоні.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-400">
+              Коментар мовника Брунею
+            </div>
+          </article>
+
+          <!-- Card 5: Nordic Returns -->
+          <article class="news-card glass-card rounded-3xl p-6 flex flex-col justify-between transition-all md:col-span-2 lg:col-span-2" data-category="rumors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-2xl tracking-wider" aria-hidden="true">🇮🇸 🇩🇰 🇸🇪</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                  Скандинавський блок
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2.5">
+                Ісландія, Данія та Швеція розмірковують над поверненням
+              </h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Переїзд конкурсу до сусідньої Фінляндії підігріває інтерес у регіоні: національні мовники <strong>Ісландії, Данії та Швеції</strong> наразі вивчають перспективи гучного повернення на сцену Euro Voice. Чи побачимо ми посилення північного блоку вже у 27-му сезоні?
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>Очікуємо офіційних підтверджень</span>
+              <span class="text-aurora font-semibold">Frozen Symphony ❄️</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.5 CONSPIRACIES, SCANDALS, RIGGING & LEAKS -->
+    <section id="scandals" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-300 text-xs font-bold uppercase tracking-widest mb-3">
+              <span>🚨</span> Таємний архів • EV27
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+              Змови, скандали, накрутки та зливи
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+              Неофіційна хроніка кулуарів Euro Voice: анонімні інсайди, підозрілі сплески голосів та гучні теорії навколо 27-го сезону.
+            </p>
+          </div>
+
+          <button
+            onclick="openTipModal()"
+            class="self-start lg:self-end inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-rose-600/80 to-amber-600/80 hover:from-rose-500 hover:to-amber-500 border border-rose-400/40 shadow-lg shadow-rose-900/30 transition-all active:scale-95"
+          >
+            🕵️ Повідомити про злив або накрутку
+          </button>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="flex flex-wrap gap-2 mb-8" id="scandalFilters">
+          <button data-sfilter="all" class="scandal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500 text-white shadow-md shadow-rose-500/20 transition-all">
+            Усі
+          </button>
+          <button data-sfilter="leaks" class="scandal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
+            📂 Зливи
+          </button>
+          <button data-sfilter="rigging" class="scandal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
+            📈 Накрутки
+          </button>
+          <button data-sfilter="scandals" class="scandal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
+            🔥 Скандали
+          </button>
+          <button data-sfilter="conspiracies" class="scandal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
+            🕸 Змови
+          </button>
+        </div>
+
+        <!-- Dossier Cards Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="scandalGrid">
+          <!-- Dossier 0B: Admin Monopoly Conspiracy -->
+          <article class="scandal-card glass-card rounded-3xl p-6 flex flex-col justify-between border-2 border-amber-500/70 shadow-[0_0_32px_rgba(245,158,11,0.22)] hover:border-amber-400 transition-all md:col-span-2 lg:col-span-3 relative overflow-hidden" data-scategory="conspiracies">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(180,83,9,0.28),transparent_60%)] pointer-events-none"></div>
+            <div class="absolute -top-24 -left-24 w-64 h-64 bg-rose-600/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-500/25 text-purple-200 border border-purple-400/40">
+                    🕸 Змови
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-500/30 to-rose-600/30 text-amber-100 border border-amber-400/60 shadow-[0_0_16px_rgba(245,158,11,0.4)] inline-flex items-center gap-1.5">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-90"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-400"></span>
+                    </span>
+                    ПІДОЗРА НА ЗМОВУ
+                  </span>
+                </div>
+                <span class="text-xs font-mono font-bold text-amber-300">#ДОСЬЄ-00Б</span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mb-3">
+                Адмінський монополізм: як четверо адміністраторів захопили топ-5 і фінал
+              </h3>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-4xl">
+                Фінальні результати 26-го сезону спричинили вибух у фан-спільноті: усі четверо представників адмінського складу одночасно фінішували у топ-5, а один із них забрав головний трофей сезону! Скептики звертають увагу на «червоні прапорці»: ідеальний таймінг максимальних балів (10 та 12) у закритому колі, вигідні слоти виступів у фіналі та тишу замість повної публікації таблиць голосування. Фанати вимагають аудиту балів та відкритих бюлетенів.
+              </p>
+            </div>
+
+            <div class="relative z-10 mt-5 pt-4 border-t border-amber-400/20 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="text-amber-200 font-semibold">Статус: Вимагається аудит балів</span>
+              </div>
+              <a href="https://t.me/chat_eurovoice_song_contest" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-100 hover:text-white font-semibold transition-all inline-flex items-center gap-1">
+                Обговорити в чаті →
+              </a>
+            </div>
+          </article>
+
+          <!-- Dossier 0A: Critical Threat (Possible Closure) -->
+          <article class="scandal-card glass-card rounded-3xl p-6 flex flex-col justify-between border-2 border-red-500/75 shadow-[0_0_32px_rgba(239,68,68,0.28)] hover:border-red-400 transition-all md:col-span-2 lg:col-span-3 relative overflow-hidden" data-scategory="scandals">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(153,27,27,0.38),transparent_65%)] pointer-events-none"></div>
+            <div class="absolute -top-24 -left-24 w-64 h-64 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/25 text-rose-200 border border-rose-400/40">
+                    🔥 Скандали
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-red-600/35 text-red-100 border border-red-400/60 shadow-[0_0_16px_rgba(239,68,68,0.45)] inline-flex items-center gap-1.5">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-90"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-red-300"></span>
+                    </span>
+                    КРИТИЧНА ЗАГРОЗА
+                  </span>
+                </div>
+                <span class="text-xs font-mono font-bold text-red-300">#ДОСЬЄ-00А</span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mb-3">
+                Загроза закриття Euro Voice: 27-й сезон може стати останнім
+              </h3>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-4xl">
+                За аналізом обговорень у чаті спільноти з’явилися серйозні чутки та сигнали про можливе закриття проєкту Euro Voice вже після завершення 27-го фінського сезону «Frozen Symphony». Причини обговорюються за лаштунками — від втоми організаторів до закулісних інтриг та криз сезону.
+              </p>
+            </div>
+
+            <div class="relative z-10 mt-5 pt-4 border-t border-red-400/20 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="text-red-200 font-semibold">Джерело: аналіз чату спільноти</span>
+              </div>
+              <a href="https://t.me/chat_eurovoice_song_contest" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/35 border border-red-400/40 text-red-100 hover:text-white font-semibold transition-all inline-flex items-center gap-1">
+                Обговорити в чаті →
+              </a>
+            </div>
+          </article>
+
+          <!-- Dossier 0: Featured Conspiracy (Podiaris, Vlad, Nazariy) -->
+          <article class="scandal-card glass-card rounded-3xl p-6 flex flex-col justify-between border-2 border-purple-400/60 shadow-[0_0_28px_rgba(168,85,247,0.22)] hover:border-rose-400/80 transition-all md:col-span-2 lg:col-span-3 relative overflow-hidden" data-scategory="conspiracies">
+            <div class="absolute -top-20 -right-20 w-56 h-56 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-500/25 text-purple-200 border border-purple-400/40">
+                    🕸 Змови
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/25 text-rose-200 border border-rose-400/40 inline-flex items-center gap-1.5">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-400"></span>
+                    </span>
+                    АКТИВНЕ РОЗСЛІДУВАННЯ
+                  </span>
+                </div>
+                <span class="text-xs font-mono font-bold text-purple-300/90">#ДОСЬЄ-00 • ГАРЯЧЕ</span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mb-3">
+                Трійний альянс: змова куратора Подяріса, Влада та Назарія
+              </h3>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-4xl">
+                Інсайдери з чату зафіксували підозрілу координацію між куратором <strong class="text-white">Подярісом</strong>, <strong class="text-sky-300">Владом (@Vl_08_Vl)</strong> та <strong class="text-aurora">Назарієм (@nazar_tabaka)</strong>. Учасники обговорюють можливий обмін голосами, закулісні домовленості та спільну стратегію впливу на розподіл балів у 27-му сезоні.
+              </p>
+            </div>
+
+            <div class="relative z-10 mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+              <div class="flex flex-wrap items-center gap-3">
+                <span>🕒 28.12.2026 • Оновлено</span>
+                <span class="hidden sm:inline text-slate-600">|</span>
+                <span class="text-rose-300 font-semibold">Статус: Під наглядом спільноти</span>
+              </div>
+              <a href="https://t.me/chat_eurovoice_song_contest" target="_blank" rel="noopener noreferrer" class="text-ice hover:text-white font-semibold transition-colors inline-flex items-center gap-1">
+                Обговорити в чаті →
+              </a>
+            </div>
+          </article>
+
+          <!-- Dossier 1: Leaks -->
+          <article class="scandal-card glass-card rounded-3xl p-6 flex flex-col justify-between border-amber-400/25 hover:border-amber-400/50 transition-all" data-scategory="leaks">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  📂 Злив
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                  Розслідування триває
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                Ранній злив повних версій 1-го півфіналу
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                За кілька годин до офіційного паті першого півфіналу в закритих чатах з’явилися фрагменти повних версій пісень одразу трьох фаворитів. Організація перевіряє джерело витоку.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>🕒 28.12.2026 • 14:20</span>
+              <span class="text-amber-300/90 font-mono">#ДОСЬЄ-01</span>
+            </div>
+          </article>
+
+          <!-- Dossier 2: Rigging -->
+          <article class="scandal-card glass-card rounded-3xl p-6 flex flex-col justify-between border-rose-400/25 hover:border-rose-400/50 transition-all" data-scategory="rigging">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                  📈 Накрутка
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  Чутки
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                Нічний сплеск голосів у фанатських опитуваннях
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                О 03:15 ночі одна з країн-учасниць раптово отримала понад 40% голосів у неофіційному опитуванні за лічені хвилини. Глядачі підозрюють масове використання ботів.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>🕒 27.12.2026 • 09:05</span>
+              <span class="text-rose-300/90 font-mono">#ДОСЬЄ-02</span>
+            </div>
+          </article>
+
+          <!-- Dossier 3: Conspiracies -->
+          <article class="scandal-card glass-card rounded-3xl p-6 flex flex-col justify-between border-purple-400/25 hover:border-purple-400/50 transition-all" data-scategory="conspiracies">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                  🕸 Змова
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  Чутки
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                «Скандинавський пакт» про обмін 12 балами?
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                На тлі новин про можливе повернення Ісландії, Данії та Швеції у фінському сезоні ширяться теорії про таємну домовленість північного блоку щодо взаємної підтримки у фіналі.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>🕒 26.12.2026 • 21:40</span>
+              <span class="text-purple-300/90 font-mono">#ДОСЬЄ-03</span>
+            </div>
+          </article>
+
+          <!-- Dossier 4: Scandals -->
+          <article class="scandal-card glass-card rounded-3xl p-6 flex flex-col justify-between border-rose-400/25 hover:border-rose-400/50 transition-all" data-scategory="scandals">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                  🔥 Скандал
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  Підтверджено
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                Закулісний шторм у британській делегації
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Після провального 24-го місця на EV26 у британському мовнику спалахнула гостра критика всередині команди, що призвело до термінової відставки голови делегації та повної реорганізації.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>🕒 24.12.2026 • 18:15</span>
+              <span class="text-rose-300/90 font-mono">#ДОСЬЄ-04</span>
+            </div>
+          </article>
+
+          <!-- Dossier 5: Scandals (Brunei) -->
+          <article class="scandal-card glass-card rounded-3xl p-6 flex flex-col justify-between border-amber-400/25 hover:border-amber-400/50 transition-all" data-scategory="scandals">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                  🔥 Скандал
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-500/20 text-slate-300 border border-slate-400/30">
+                  Спростовано
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                Конфлікт бюджетів Брунею: чи це тиск?
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Інсайдери подейкували, що мовник Брунею вимагав компенсації перельоту до Фінляндії. У самій делегації цю версію спростували, назвавши причиною виключно дорогу логістику.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>🕒 23.12.2026 • 11:30</span>
+              <span class="text-amber-300/90 font-mono">#ДОСЬЄ-05</span>
+            </div>
+          </article>
+
+          <!-- Dossier 6: Conspiracies (South Korea) -->
+          <article class="scandal-card glass-card rounded-3xl p-6 flex flex-col justify-between border-purple-400/25 hover:border-purple-400/50 transition-all" data-scategory="conspiracies">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                  🕸 Змова
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                  Розслідування триває
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                Таємний код у тизері Республіки Корея
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Фанати знайшли приховані дати у загадковому анонсі корейського мовника. Частина спільноти впевнена, що Корея готує подвійний дебют, про який мовчать навіть організатори.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>🕒 22.12.2026 • 23:50</span>
+              <span class="text-purple-300/90 font-mono">#ДОСЬЄ-06</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE VOTING SIMULATOR PREVIEW -->
+    <section id="simulator" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="glass-card rounded-[2rem] p-6 sm:p-8 lg:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ice mb-2">
+                <span>🎮</span> Інтерактивний фан-симулятор
+              </div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                Спробуй роздати свої бали
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Прев’ю-симулятор для фанатів: віддай <strong class="text-ice">12, 10 та 8 балів</strong> обраним делегаціям зі списку новин сезону.
+              </p>
+            </div>
+            <button
+              onclick="resetVotes()"
+              class="self-start sm:self-center px-4 py-2 rounded-xl text-xs font-semibold text-slate-200 border border-white/15 hover:border-ice/50 hover:bg-white/5 transition-all"
+            >
+              ↺ Скинути бали
+            </button>
+          </div>
+
+          <div id="votingStatus" class="mb-5 px-4 py-2.5 rounded-xl bg-arctic-950/70 border border-white/10 text-xs sm:text-sm text-sky-200">
+            Натисни кнопку балів біля країни, щоб сформувати власний міні-топ ❄️
+          </div>
+
+          <div id="scoreboardList" class="space-y-3">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="mt-auto border-t border-white/10 bg-arctic-950/80 backdrop-blur-xl py-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <div class="font-display font-extrabold text-lg text-white">
+            EURO VOICE <span class="text-ice">27</span> — Frozen Symphony
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            © 2026 Euro Voice Song Contest. Усі права захищено.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
+          <a
+            href="https://t.me/eurovoice_song_contest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-300 hover:text-ice transition-colors font-medium"
+          >
+            Telegram-канал
+          </a>
+          <span class="text-slate-600">•</span>
+          <a
+            href="https://t.me/VOLIFo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-300 hover:text-aurora transition-colors font-medium"
+          >
+            Організатор @VOLIFo
+          </a>
+          <span class="text-slate-600">•</span>
+          <button
+            onclick="openRulesModal()"
+            class="text-slate-300 hover:text-white transition-colors font-medium"
+          >
+            Регламент
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL: Регламент та подача заявок -->
+  <div
+    id="rulesModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-arctic-950/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border border-ice/30 shadow-2xl">
+      <button
+        onclick="closeRulesModal()"
+        aria-label="Закрити"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+      >
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ice mb-2">
+        <span>📜</span> Офіційний регламент
+      </div>
+      <h3 id="modalTitle" class="font-display font-extrabold text-2xl text-white mb-4">
+        Правила та подача заявок
+      </h3>
+
+      <ul class="space-y-3 text-sm text-slate-300 leading-relaxed mb-6">
+        <li class="flex items-start gap-2.5">
+          <span class="text-aurora mt-0.5">1.</span>
+          <span>Під час етапу реєстрації кожен учасник надсилає <strong class="text-white">одну бажану країну</strong> організатору (дедлайн — 24 години з моменту старту).</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-aurora mt-0.5">2.</span>
+          <span>Усі заявки та пісні на 27-й сезон надсилаються в особисті повідомлення організатору <strong class="text-ice">@VOLIFo</strong> (дедлайн прийому пісень EV27: 22.12.2026 о 22:00).</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-aurora mt-0.5">3.</span>
+          <span>Повний звід правил, формати голосування та актуальний розклад півфіналів публікуються в офіційному Telegram-каналі конкурсу.</span>
+        </li>
+      </ul>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          href="https://t.me/VOLIFo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 text-center px-5 py-3 rounded-xl font-bold text-sm text-arctic-950 bg-gradient-to-r from-ice to-aurora hover:opacity-95 transition-all"
+        >
+          Написати @VOLIFo
+        </a>
+        <a
+          href="https://t.me/eurovoice_song_contest"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 text-center px-5 py-3 rounded-xl font-semibold text-sm text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
+        >
+          Канал конкурсу
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Анонімне повідомлення про злив або накрутку -->
+  <div
+    id="tipModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-arctic-950/85 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tipModalTitle"
+  >
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border border-rose-400/35 shadow-2xl">
+      <button
+        onclick="closeTipModal()"
+        aria-label="Закрити"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+      >
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-rose-300 mb-2">
+        <span>🕵️</span> Анонімна скринька
+      </div>
+      <h3 id="tipModalTitle" class="font-display font-extrabold text-2xl text-white mb-2">
+        Повідомити про злив або накрутку
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-400 mb-5">
+        Це локальна демонстрація форми. Для офіційних апеляцій та доказів звертайся напряму до <a href="https://t.me/VOLIFo" target="_blank" rel="noopener noreferrer" class="text-ice font-semibold hover:underline">@VOLIFo</a>.
+      </p>
+
+      <form id="tipForm" class="space-y-4">
+        <div>
+          <label for="tipCategory" class="block text-xs font-semibold text-slate-300 mb-1.5">Категорія</label>
+          <select id="tipCategory" class="w-full px-4 py-2.5 rounded-xl bg-arctic-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-rose-400">
+            <option value="Злив">📂 Злив</option>
+            <option value="Накрутка">📈 Накрутка голосів</option>
+            <option value="Скандал">🔥 Скандал / конфлікт</option>
+            <option value="Змова">🕸 Змова делегацій</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="tipDetails" class="block text-xs font-semibold text-slate-300 mb-1.5">Опис інсайду</label>
+          <textarea
+            id="tipDetails"
+            rows="3"
+            required
+            placeholder="Опиши, що сталося, яка країна фігурує та чи є докази..."
+            class="w-full px-4 py-2.5 rounded-xl bg-arctic-950/80 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-400 resize-none"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button
+            type="submit"
+            class="flex-1 px-5 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-rose-600 to-amber-600 hover:opacity-95 transition-all"
+          >
+            Надіслати анонімно
+          </button>
+          <a
+            href="https://t.me/VOLIFo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 text-center px-5 py-3 rounded-xl font-semibold text-sm text-slate-200 bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
+          >
+            Офіційно → @VOLIFo
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 hidden max-w-sm px-5 py-3.5 rounded-2xl glass-card border border-emerald-400/40 text-sm text-white shadow-2xl"
+    role="status"
+  ></div>
+
+  <!-- Scripts -->
+  <script>
+    // 1. Subtle Canvas Snowfall Animation
+    (function initSnowfall() {
+      const canvas = document.getElementById('snowCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(75, Math.floor((width * height) / 18000));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.1 + 0.6,
+          d: Math.random() * 0.6 + 0.25,
+          drift: (Math.random() - 0.5) * 0.35,
+          alpha: Math.random() * 0.55 + 0.15,
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+          ctx.fill();
+
+          f.y += f.d;
+          f.x += f.drift;
+          if (f.y > height + 5) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 5) f.x = -5;
+          if (f.x < -5) f.x = width + 5;
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
+
+    // 2. News Filter Tabs
+    const filterButtons = document.querySelectorAll('.news-tab');
+    const newsCards = document.querySelectorAll('.news-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-ice', 'text-arctic-950');
+          b.classList.add('glass-card', 'text-slate-300');
+        });
+        btn.classList.add('bg-ice', 'text-arctic-950');
+        btn.classList.remove('glass-card', 'text-slate-300');
+
+        newsCards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // 2.5 Scandals & Leaks Filter Tabs
+    const scandalButtons = document.querySelectorAll('.scandal-tab');
+    const scandalCards = document.querySelectorAll('.scandal-card');
+
+    scandalButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.sfilter;
+
+        scandalButtons.forEach((b) => {
+          b.classList.remove('bg-rose-500', 'text-white', 'shadow-md', 'shadow-rose-500/20');
+          b.classList.add('glass-card', 'text-slate-300');
+        });
+        btn.classList.add('bg-rose-500', 'text-white', 'shadow-md', 'shadow-rose-500/20');
+        btn.classList.remove('glass-card', 'text-slate-300');
+
+        scandalCards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.scategory === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // 3. Interactive Fan Voting Simulator Preview
+    const sampleCountries = [
+      { id: 'fi', flag: '🇫🇮', name: 'Фінляндія', note: 'Господар EV27 • Переможець EV26 (KIKI)', points: 0 },
+      { id: 'ua', flag: '🇺🇦', name: 'Україна', note: 'Делегація без змін', points: 0 },
+      { id: 'kr', flag: '🇰🇷', name: 'Республіка Корея', note: 'Інтригуючий тизер оновлення', points: 0 },
+      { id: 'gb', flag: '🇬🇧', name: 'Велика Британія', note: 'Big 5 • Реорганізація мовника', points: 0 },
+      { id: 'fr', flag: '🇫🇷', name: 'Франція', note: 'Делегація без змін', points: 0 },
+      { id: 'rs', flag: '🇷🇸', name: 'Сербія', note: 'Делегація без змін', points: 0 },
+    ];
+
+    function renderScoreboard() {
+      const container = document.getElementById('scoreboardList');
+      if (!container) return;
+      const sorted = [...sampleCountries].sort((a, b) => b.points - a.points);
+
+      container.innerHTML = sorted
+        .map((c, idx) => {
+          const widthPct = Math.min(100, (c.points / 12) * 100);
+          return `
+            <div class="p-4 rounded-2xl bg-arctic-950/65 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-6 text-center font-display font-bold text-sm ${idx === 0 && c.points > 0 ? 'text-amber-300' : 'text-slate-500'}">
+                  ${idx + 1}
+                </span>
+                <span class="text-2xl shrink-0">${c.flag}</span>
+                <div class="min-w-0">
+                  <div class="font-bold text-white text-sm sm:text-base truncate">${c.name}</div>
+                  <div class="text-xs text-slate-400 truncate">${c.note}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <div class="hidden md:block w-24 h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-ice to-aurora transition-all duration-500" style="width: ${widthPct}%"></div>
+                </div>
+                <span class="w-10 text-right font-display font-extrabold text-ice text-base">
+                  ${c.points}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="givePoints('${c.id}', 12)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-ice/20 text-ice border border-ice/40 hover:bg-ice hover:text-arctic-950 transition-all">12</button>
+                  <button onclick="givePoints('${c.id}', 10)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-aurora/15 text-aurora border border-aurora/35 hover:bg-aurora hover:text-arctic-950 transition-all">10</button>
+                  <button onclick="givePoints('${c.id}', 8)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200 border border-white/20 hover:bg-white hover:text-arctic-950 transition-all">8</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function givePoints(id, pts) {
+      // Remove this point value from any other country so each score (12, 10, 8) is unique like Eurovision
+      sampleCountries.forEach((c) => {
+        if (c.points === pts) c.points = 0;
+      });
+      const target = sampleCountries.find((c) => c.id === id);
+      if (target) {
+        target.points = pts;
+        const status = document.getElementById('votingStatus');
+        if (status) {
+          status.innerHTML = `✨ Ти віддав(ла) <strong class="text-ice">${pts} балів</strong> країні <strong>${target.flag} ${target.name}</strong>!`;
+        }
+      }
+      renderScoreboard();
+    }
+
+    function resetVotes() {
+      sampleCountries.forEach((c) => (c.points = 0));
+      const status = document.getElementById('votingStatus');
+      if (status) {
+        status.innerHTML = 'Бали скинуто. Обери свого фаворита для 12, 10 та 8 балів! ❄️';
+      }
+      renderScoreboard();
+    }
+
+    // 4. Rules Modal Controls
+    function openRulesModal() {
+      const modal = document.getElementById('rulesModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeRulesModal() {
+      const modal = document.getElementById('rulesModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('rulesModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'rulesModal') closeRulesModal();
+    });
+
+    // 5. Anonymous Tip Modal & Toast
+    function openTipModal() {
+      const modal = document.getElementById('tipModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeTipModal() {
+      const modal = document.getElementById('tipModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    document.getElementById('tipModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'tipModal') closeTipModal();
+    });
+
+    document.getElementById('tipForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cat = document.getElementById('tipCategory')?.value || 'Інсайд';
+      e.target.reset();
+      closeTipModal();
+      showToast(`✅ Анонімний інсайд (${cat}) прийнято! Для офіційних скарг пиши @VOLIFo.`);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeRulesModal();
+        closeTipModal();
+      }
+    });
+
+    // Initial render
+    renderScoreboard();
+  </script>
+</body>
+</html>
